@@ -1,7 +1,22 @@
-# Artefatos técnicos top 5 (não publicados, aguardando aprovação)
-1. ALC: agentes-llm-webhooks-crm.md — orquestração agentes + webhooks idempotentes
-2. Rutter: integracao-api-idempotente.md — mini-projeto desenho integração terceiros
-3. Atomic: ai-first-pr-workflow.md — workflow agentes com revisão/testes
-4. Wagmo: evals-rollback-llm.md — evals, guardrails, rollback feature LLM
-5. Secfi: text-to-sql-seguro-fintech.md — Text-to-SQL multi-tenant seguro
-Base factual: izbi produção, integrações ERP, automação LLM. Sem métricas inventadas.
+# AI Engineering Notes
+
+Production-minded mini-projects by Gabriel Sbrana, based on systems I have shipped:
+multi-tenant BI with Text-to-SQL (izbi), ERP integrations, and LLM automation.
+
+Each project is small, dependency-free (Python standard library), and tested:
+
+| Project | Problem it solves |
+|---|---|
+| [text-to-sql-guardrails](text-to-sql-guardrails/) | Validate LLM-generated SQL before execution: read-only, table allowlist, tenant isolation |
+| [idempotent-integrations](idempotent-integrations/) | Webhook/API ingestion that survives retries and duplicates: HMAC signature, dedupe, backoff |
+| [llm-eval-gate](llm-eval-gate/) | Regression gate for LLM features: golden dataset, scoring, ship/rollback decision |
+
+Run all tests:
+
+```bash
+python3 -m unittest discover -s text-to-sql-guardrails/tests
+python3 -m unittest discover -s idempotent-integrations/tests
+python3 -m unittest discover -s llm-eval-gate/tests
+```
+
+No invented metrics: these are reference implementations of patterns used in production work, not benchmarks.
